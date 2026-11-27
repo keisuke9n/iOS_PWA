@@ -4,104 +4,132 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>素数ウォーク | Metamorph</title>
-  <meta name="description" content="歩数を“素数”で楽しむ新感覚フィットネスアプリ『素数ウォーク』— ただ歩くだけで数学の冒険へ。">
+  <meta name="description" content="1日の歩数が、素数のカードになる。次の朝にめくって集める、歩数計と数学のゲーム『素数ウォーク』のサポートとプライバシーポリシー。">
   <style>
     :root {
-      --accent: #1e90ff;
-      --bg: #f7f7fb;
-      --txt: #222;
-      --sub: #555;
-      --radius: 14px;
+      --navy: #1E2A4A;
+      --ink: #1E2A4A;
+      --sub: #5B6480;
+      --paper: #FBF7EF;
+      --card: #FFFFFF;
+      --stroke: #E7E0D0;
+      --amber: #E8952B;
+      --mint: #3FA58C;
+      --radius: 18px;
     }
-    body   { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Hiragino Sans, "Noto Sans JP", sans-serif; background: var(--bg); color: var(--txt); line-height: 1.6; }
-    main   { max-width: 840px; margin: 0 auto; padding: 48px 20px 72px; }
-    h1     { font-size: 2.4rem; margin-top: 0; }
-    h2     { font-size: 1.6rem; margin: 2.8rem 0 1rem; }
-    h3     { font-size: 1.2rem; margin: 1.8rem 0 .6rem; }
-    p.lead { font-size: 1.15rem; color: var(--sub); margin-top: 1rem; }
-    section.card {
-      background: #fff; border-radius: var(--radius); padding: 28px 24px; box-shadow: 0 4px 16px rgba(0,0,0,.05); margin-top: 32px;
+    @media (prefers-color-scheme: dark) {
+      :root { --ink: #EDE7DA; --sub: #A9AFC2; --paper: #12172A; --card: #1C2340; --stroke: #2C3558; --amber: #F2A84A; --mint: #5CC8B0; }
     }
-    ul.features { list-style: none; padding-left: 0; margin: 0; }
-    ul.features li { margin: .8rem 0; padding-left: 1.4rem; position: relative; }
-    ul.features li::before { content: "✔︎"; position: absolute; left: 0; color: var(--accent); }
-    footer { margin-top: 64px; text-align: center; font-size: .85rem; color: var(--sub); }
-    strong { color: var(--accent); }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; background: var(--paper); color: var(--ink); line-height: 1.75; }
+    main { max-width: 760px; margin: 0 auto; padding: 0 20px 72px; }
+    header.hero { background: var(--navy); color: #FBF3E0; padding: 56px 20px 48px; text-align: center; }
+    header.hero h1 { font-size: 2.2rem; margin: 0 0 .4rem; letter-spacing: .02em; }
+    header.hero p { margin: 0 auto; max-width: 34em; color: #D8D2C4; }
+    header.hero .tag { display: inline-block; margin-top: 1.2rem; padding: .25rem .9rem; border-radius: 99px; background: var(--amber); color: var(--navy); font-weight: 700; font-size: .9rem; }
+    h2 { font-size: 1.4rem; margin: 0 0 .8rem; }
+    h3 { font-size: 1.05rem; margin: 1.4rem 0 .3rem; }
+    p { margin: .4rem 0; }
+    section.card { background: var(--card); border: 1px solid var(--stroke); border-radius: var(--radius); padding: 26px 24px; margin-top: 28px; }
+    ol.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+    ol.steps li { display: grid; grid-template-columns: 2.2rem 1fr; gap: 12px; align-items: start; }
+    ol.steps .n { width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--amber); color: var(--navy); font-weight: 800; display: grid; place-items: center; }
+    ol.steps b { display: block; }
+    ul.list { padding-left: 1.2em; margin: .4rem 0; }
+    ul.list li { margin: .35rem 0; }
+    .rarity { display: flex; flex-wrap: wrap; gap: 6px; margin: .5rem 0; }
+    .rarity span { font-size: .82rem; font-weight: 700; color: #fff; padding: .1rem .7rem; border-radius: 99px; }
+    .note { color: var(--sub); font-size: .9rem; }
+    footer { margin-top: 56px; text-align: center; font-size: .85rem; color: var(--sub); }
   </style>
 </head>
 <body>
+
+<header class="hero">
+  <h1>素数ウォーク</h1>
+  <p>1日の歩数が、素数のカードになる。<br>次の朝にカードをめくって、2 から 49,999 までの素数を集める歩数計ゲームです。</p>
+  <span class="tag">広告なし・ログインなし</span>
+</header>
+
 <main>
 
-  <!-- Hero -->
-  <header>
-    <h1>素数ウォーク</h1>
-    <p class="lead">1万歩で“今日の素数”を発見しよう。<br>
-      歩くたびに数学の世界が広がる、まったく新しいフィットネス体験。</p>
-  </header>
+  <section class="card">
+    <h2>遊び方</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><div><b>いつも通り歩く</b>ホーム画面に「次の素数まで あと◯歩」が出て、歩くたびに減っていきます。</div></li>
+      <li><span class="n">2</span><div><b>次の朝、カードをめくる</b>前の日の歩数「以下で最大の素数」が、その日のカードになります。たとえば 8,200 歩なら 8,191。レアなカードは紙吹雪でお祝いします。</div></li>
+      <li><span class="n">3</span><div><b>図鑑とバッジを集める</b>集めた素数は図鑑に並び、条件を満たすとバッジがもらえます。</div></li>
+    </ol>
+  </section>
 
-  <!-- Features -->
   <section class="card">
     <h2>主な機能</h2>
-    <ul class="features">
-      <li>歩数 <strong>10,000 歩</strong> 達成で、その歩数未満の最大素数を自動表示</li>
-      <li>過去7日分を自動処理。平均歩数や抜け漏れもフォロー</li>
-      <li>集めた素数は<strong>Prime Panel</strong>でビジュアル化</li>
-      <li>実績解除でコレクター魂に火をつける<strong>バッジシステム</strong></li>
-      <li>目標歩数コース（30K / 40K / 50K）を自由に設定</li>
-      <li>広告表示の最小化：画面下部のバナーのみ</li>
-      <li>ヘルスケアから歩数を読み取り、デバイス内で完結</li>
+    <h3>素数のカード</h3>
+    <p>素数の性質（双子素数・エマープ・メルセンヌ素数など）によって、4 つのレア度に分かれます。</p>
+    <div class="rarity">
+      <span style="background:#8A94A6">ノーマル</span>
+      <span style="background:#3FA58C">レア</span>
+      <span style="background:#E8952B">スーパーレア</span>
+      <span style="background:linear-gradient(90deg,#8E6CF0,#F06C9B)">レジェンド</span>
+    </div>
+
+    <h3>図鑑と 5 つの地方</h3>
+    <p>2 から 49,999 までの素数 5,133 個の図鑑です。1万歩ごとに「はじまりの野原」「素数の森」「風の丘」「雲の山道」「星の頂」の地方に分かれています。まだ持っていない素数は、何歩で1日を終えれば手に入るかがわかります。</p>
+
+    <h3>20 種のバッジ</h3>
+    <p>集めた数、連続日数、1日の歩数、素数の性質などで解放されます。リーマン予想にちなんだ「リーマンの零点」もあります。</p>
+
+    <h3>よみもの</h3>
+    <p>図鑑から「素数とリーマン予想」「エマープ」の解説を読めます。</p>
+
+    <h3>続けやすい仕組み</h3>
+    <ul class="list">
+      <li>1日の目標を 3,000・5,000・7,000・10,000 歩から選べます。</li>
+      <li>目標に届かない日が1日だけなら、連続記録は途切れません（7日に1回まで）。</li>
+      <li>はじめて使う日には、過去 30 日分の歩数がカードになって届きます。</li>
+      <li>効果音と振動は、設定でオン・オフできます。</li>
     </ul>
   </section>
 
-  <!-- How it Works -->
   <section class="card">
-    <h2>使い方はかんたん</h2>
-    <h3>1. 歩くだけ</h3>
-    <p>アプリをインストールしたら、あとはいつも通り歩くだけ。<br>
-       今日の歩数が1万歩を超えると、<strong>今日の素数</strong>が予測されます。</p>
-
-    <h3>2. コレクションが育つ</h3>
-    <p>翌日にアプリを開くと、前日の素数が正式に記録されます。<br>
-       歩けば歩くほど Prime Panel がブルーで埋まり、コレクションが進行。</p>
-
-    <h3>3. バッジを集める</h3>
-    <p>合計獲得素数・連続達成日数・フィボナッチ素数など、<br>
-       多彩な実績解除でモチベーションを維持。</p>
+    <h2>よくある質問</h2>
+    <h3>歩数が 0 のままです</h3>
+    <p>iPhone の「ヘルスケア」App で、「共有」→「App」→「素数ウォーク」を開き、歩数の読み取りをオンにしてください。</p>
+    <h3>以前のバージョンの記録はどうなりますか</h3>
+    <p>保存の形式が変わったため、以前の記録とバッジは引き継がれません。はじめて開いたときに、過去 30 日分の歩数がカードとして届きます。</p>
+    <h3>5 万歩以上歩いた日は？</h3>
+    <p>図鑑の上限が 49,999 のため、その日のカードは 49,999 になります。</p>
   </section>
 
-  <!-- Privacy Policy -->
   <section class="card">
     <h2>プライバシーポリシー</h2>
 
     <h3>1. 取得する情報</h3>
-    <p>本アプリは次の情報を取得します。</p>
-    <ul class="features">
-      <li><strong>歩数データ</strong>（Apple HealthKit）</li>
-      <li><strong>広告識別子（IDFA）</strong>：広告表示および効果測定のため</li>
-    </ul>
+    <p>本アプリが読み取るのは、Apple のヘルスケア（HealthKit）にある<strong>歩数</strong>だけです。ヘルスケアへの書き込みはしません。</p>
 
     <h3>2. 利用目的</h3>
-    <p>取得した歩数データはアプリ内で素数計算・進捗表示にのみ使用し、外部サーバーへ送信しません。<br>
-       IDFA は Google AdMob バナー広告表示に使用されます。</p>
+    <p>歩数は、その日の素数カードを決めること、進み具合やバッジを表示することにだけ使います。</p>
 
-    <h3>3. 第三者提供</h3>
-    <p>ユーザーの個人情報を第三者へ提供することはありません。ただし、広告配信のために Google AdMob へ匿名化された情報が送信される場合があります。</p>
+    <h3>3. 外部への送信と第三者への提供</h3>
+    <p>本アプリはインターネットに接続しません。歩数や記録を外部のサーバーへ送ることはなく、第三者へ提供することもありません。広告、トラッキング、利用状況の分析ツールは使っていません。アカウント登録もありません。</p>
 
-    <h3>4. データの保持・管理</h3>
-    <p>歩数および素数記録は<strong>ユーザーのデバイス内</strong>（UserDefaults）に保存されます。アプリを削除すると同時にデータも消去されます。</p>
+    <h3>4. データの保存と削除</h3>
+    <p>カードやバッジなどの記録は、お使いの iPhone の中（本アプリ専用の保存領域）にだけ保存します。アプリを削除すると、記録も消えます。iPhone のバックアップ（iCloud バックアップやパソコンへのバックアップ）を取っている場合は、記録がバックアップに含まれることがあります。</p>
 
-    <h3>5. 未成年の利用</h3>
-    <p>13歳未満のお子様は、保護者の同意のもとでのみご利用ください。</p>
+    <h3>5. お子さまの利用</h3>
+    <p>本アプリは個人を特定する情報を集めず、外部への送信もしません。13 歳未満のお子さまは、保護者の方と一緒にお使いください。</p>
 
-    <h3>6. お問い合わせ</h3>
-    <p>プライバシーに関するご質問は、下記メールアドレスまでご連絡ください。</p>
-    <p><strong>運営者：</strong>Metamorph<br>
-       <strong>メール：</strong>keisuke9n@gmail.com</p>
+    <h3>6. 改定</h3>
+    <p>本ポリシーを変更するときは、このページでお知らせします。</p>
+
+    <h3>7. お問い合わせ</h3>
+    <p>運営者：Metamorph<br>
+       メール：keisuke9n@gmail.com</p>
+    <p class="note">最終更新：2026年11月27日</p>
   </section>
 
-  <!-- Footer -->
   <footer>
-    © 2025 Metamorph. All rights reserved.
+    © 2025–2026 Metamorph. All rights reserved.
   </footer>
 
 </main>
